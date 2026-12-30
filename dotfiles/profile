@@ -1,0 +1,15 @@
+#
+# ~/.profile
+#
+# Login environment, sourced by greetd for every session and by ~/.bash_profile.
+# Read by sh, so keep it POSIX. Anything specific to one desktop belongs in that
+# desktop's own config: the greeter sets XDG_CURRENT_DESKTOP.
+#
+
+[ -r "$HOME/.secrets.sh" ] && . "$HOME/.secrets.sh"
+
+export EDITOR="vim"
+export BROWSER="firefox"
+export VENV_DIR="$HOME/.venv"
+export PATH="$HOME/scripts:$HOME/.local/bin:$PATH"
+export MOZ_ENABLE_WAYLAND=1
