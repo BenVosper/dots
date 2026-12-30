@@ -17,9 +17,10 @@ GIT_PS1_SHOWDIRTYSTATE=true
 GIT_PS1_SHOWUPSTREAM=auto
 
 BOLD="\[$(tput bold)\]"
-THEMECOL1="\[$(tput setaf 1)\]"
-THEMECOL2="\[$(tput setaf 2)\]"
-THEMECOL3="\[$(tput setaf 3)\]"
+# Skip 1 (red), which Noctalia keeps red whatever the wallpaper
+THEMECOL1="\[$(tput setaf 2)\]"
+THEMECOL2="\[$(tput setaf 3)\]"
+THEMECOL3="\[$(tput setaf 4)\]"
 GREY="\[$(tput setaf 238)\]"
 RESET="\[$(tput sgr0)\]"
 GIT='$(__git_ps1 " (%s)")'
