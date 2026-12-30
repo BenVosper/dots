@@ -56,6 +56,10 @@ hl.config({
     },
 })
 
+-- Every animation inherits from global. Speed is the duration in units of 100ms,
+-- so this is twice as fast as the default of 8.
+hl.animation({ leaf = "global", enabled = true, speed = 4, bezier = "default" })
+
 -- Smart gaps and borders: none for a lone or maximised window
 for _, workspace in ipairs({ "w[tv1]s[false]", "f[1]s[false]" }) do
     hl.workspace_rule({ workspace = workspace, gaps_in = 0, gaps_out = 0 })
