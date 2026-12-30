@@ -19,8 +19,9 @@ smart_borders no_gaps
 exec python -m pywal -i $HOME/images/wallpapers/
 include "$HOME/.cache/wal/colors-sway"
 output * bg $wallpaper fill
-output DP-2 mode 2560x1440@165Hz position 0 0
-output HDMI-A-3 mode 2560x1440@60Hz position 2560 0
+{%@@ for o in sway_outputs @@%}
+output {{@@ o @@}}
+{%@@ endfor @@%}
 
 # Class                 border          backgr.         text         indicator         child_border
 client.focused          $background     $background     $foreground  $color1           $color1
@@ -31,8 +32,8 @@ client.placeholder      $background     $background     $foreground  $color1    
 
 
 exec swayidle -w \
-          timeout 3000 'swaylock -f -c 000000' \
-          timeout 3600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+          timeout {{@@ 300 if laptop else 3000 @@}} 'swaylock -f -c 000000' \
+          timeout {{@@ 600 if laptop else 3600 @@}} 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
           before-sleep 'lock'
 
 input "type:touchpad" {

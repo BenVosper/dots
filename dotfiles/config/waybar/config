@@ -1,9 +1,9 @@
 {
      "position": "bottom", // Waybar position (top|bottom|left|right)
     "spacing": 4, // Gaps between modules (4px)
-    "modules-left": ["sway/workspaces", "sway/scratchpad", "custom/voxtype"],
+    "modules-left": ["sway/workspaces", "sway/scratchpad"],
     "modules-center": ["custom/media"],
-    "modules-right": ["pulseaudio", "network", "cpu", "memory", "temperature", "custom/disk", "clock#date", "clock", "idle_inhibitor", "tray"],
+    "modules-right": ["pulseaudio", "network", "cpu", "memory", "temperature", "custom/disk", {%@@ if laptop @@%}"backlight", "battery", {%@@ endif @@%}"clock#date", "clock", "idle_inhibitor", "tray"],
     "fixed-center": false,
     "sway/scratchpad": {
         "format": "{icon} <span fgcolor=\"#DDDDDD\">{count}</span>",
@@ -38,7 +38,7 @@
         "format": " <span fgcolor=\"#DDDDDD\">{percentage}%</span>"
     },
     "temperature": {
-        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "hwmon-path-abs": "{{@@ cpu_hwmon @@}}",
         "input-filename": "temp1_input",
         "critical-threshold": 80,
         "format": "{icon} <span fgcolor=\"#DDDDDD\">{temperatureC}°C</span>",

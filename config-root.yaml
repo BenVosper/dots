@@ -27,3 +27,9 @@ profiles:
   sigma:
     dotfiles:
     - ALL
+  phi:
+    dotfiles:
+    - ALL
+  mu:
+    dotfiles:
+    - ALL

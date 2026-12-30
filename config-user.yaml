@@ -69,7 +69,42 @@ dotfiles:
   f_vim.desktop:
     src: local/share/applications/vim.desktop
     dst: ~/.local/share/applications/vim.desktop
+variables:
+  # Defaults, overridden per machine in the profiles below
+  laptop: false
+  cpu_hwmon: /sys/devices/pci0000:00/0000:00:18.3/hwmon  # AMD
 profiles:
-  sigma:
+  # Shared by every machine, not installed directly
+  base:
     dotfiles:
     - ALL
+  # Desktop
+  sigma:
+    include:
+    - base
+    variables:
+      prompt_symbol: Σ
+      sway_outputs:
+      - DP-2 mode 2560x1440@165Hz position 0 0
+      - HDMI-A-3 mode 2560x1440@60Hz position 2560 0
+  # Framework 13
+  phi:
+    include:
+    - base
+    variables:
+      prompt_symbol: Φ
+      laptop: true
+      sway_outputs:
+      - eDP-1 mode 2256x1504@60Hz position 0 0 scale 1.5
+  # XPS 13
+  mu:
+    include:
+    - base
+    variables:
+      prompt_symbol: μ
+      laptop: true
+      cpu_hwmon: /sys/devices/platform/coretemp.0/hwmon  # Intel
+      sway_outputs:
+      - eDP-1 res 3840x2400 pos 0 0
+      - DP-1 res 1920x1080 pos 1920 0
+      - DP-3 disable
