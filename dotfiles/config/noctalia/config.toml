@@ -15,6 +15,12 @@ source = "wallpaper"
 [theme.templates]
 builtin_ids = ["hyprland"] # border colours
 
+# Terminal colours: recolours open terminals, and bashrc loads them in new ones
+[theme.templates.user.sequences]
+input_path  = "templates/sequences"
+output_path = "~/.cache/noctalia/sequences"
+post_hook   = "tee /dev/pts/[0-9]* < ~/.cache/noctalia/sequences > /dev/null 2>&1"
+
 # New wallpaper and colours each login, like pywal in sway
 [hooks]
 started = "noctalia msg wallpaper-random"

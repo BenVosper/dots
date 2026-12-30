@@ -26,10 +26,14 @@ GIT='$(__git_ps1 " (%s)")'
 
 PS1="${BOLD}${THEMECOL1}\u ${THEMECOL2}\W${THEMECOL3}${GIT}\n${GREY}{{@@ prompt_symbol @@}}${RESET} "
 
-# Import colorscheme from 'wal' asynchronously
+# Import colorscheme asynchronously, from Noctalia in Hyprland or else from 'wal'
 # &   # Run the process in the background.
 # ( ) # Hide shell job control messages.
-(cat ~/.cache/wal/sequences &)
+if [[ $XDG_CURRENT_DESKTOP == Hyprland && -f ~/.cache/noctalia/sequences ]]; then
+    (cat ~/.cache/noctalia/sequences &)
+else
+    (cat ~/.cache/wal/sequences &)
+fi
 
 # To add support for TTYs this line can be optionally added.
 source ~/.cache/wal/colors-tty.sh
