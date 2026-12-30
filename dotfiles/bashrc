@@ -11,6 +11,7 @@ alias g='git'
 alias v='vim'
 alias nnn='nnn -c'
 
+source /usr/share/git/completion/git-completion.bash
 source /usr/share/git/completion/git-prompt.sh
 GIT_PS1_SHOWDIRTYSTATE=true
 GIT_PS1_SHOWUPSTREAM=auto

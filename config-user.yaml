@@ -56,6 +56,19 @@ dotfiles:
   d_templates:
     src: config/wal/templates
     dst: ~/.config/wal/templates
+  d_gtk-4.0:
+    src: config/gtk-4.0
+    dst: ~/.config/gtk-4.0
+  d_swappy:
+    src: config/swappy
+    dst: ~/.config/swappy
+  f_wavebox.desktop:
+    src: local/share/applications/wavebox.desktop
+    dst: ~/.local/share/applications/wavebox.desktop
+    chmod: '755'
+  f_vim.desktop:
+    src: local/share/applications/vim.desktop
+    dst: ~/.local/share/applications/vim.desktop
 profiles:
   mu:
     dotfiles:
