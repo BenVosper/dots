@@ -76,7 +76,7 @@ icon_color         = "primary"
 
 start  = ["workspaces"]
 center = ["media"]
-end    = ["volume", "network", "cpu", "memory", "temperature", "disk", {%@@ if laptop @@%}"brightness", "battery", {%@@ endif @@%}"date", "clock", "caffeine", "notifications", "tray", "control-center"]
+end    = ["volume", "network", "cpu", "memory", "temperature", "disk", {%@@ if laptop @@%}"brightness", "battery", {%@@ endif @@%}"date", "clock", "tray", "caffeine", "notifications", "control-center"]
 
 [widget.workspaces]
 hide_when_empty = true
