@@ -23,9 +23,12 @@ dotfiles:
   f_daemon.json:
     src: etc/docker/daemon.json
     dst: /etc/docker/daemon.json
-  f_lightdm-gtk-greeter.conf:
-    src: etc/lightdm/lightdm-gtk-greeter.conf
-    dst: /etc/lightdm/lightdm-gtk-greeter.conf
+  f_greetd.toml:
+    src: etc/greetd/config.toml
+    dst: /etc/greetd/config.toml
+  f_greetd-idle.conf:
+    src: etc/systemd/system/greetd.service.d/idle.conf
+    dst: /etc/systemd/system/greetd.service.d/idle.conf
 profiles:
   sigma:
     dotfiles:
