@@ -2,5 +2,5 @@
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --asterisks --cmd 'bash --login -c sway'"
+command = "tuigreet --time --remember --asterisks --width 50 --theme 'border=cyan;text=gray;time=gray;prompt=lightcyan;input=white;action=darkgray;button=cyan' --cmd 'bash --login -c sway'"
 user = "greeter"
