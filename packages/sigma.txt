@@ -82,6 +82,7 @@ networkmanager
 ngrok
 noctalia
 noto-fonts
+noto-fonts-cjk
 npm
 nss-mdns
 ntp
