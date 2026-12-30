@@ -1,2 +1,4 @@
 #!/bin/sh
-dotdrop --cfg=~/code/dots/config-root.yaml "$@"
+# Run as your normal user. $HOME and the dotdrop path are resolved before sudo,
+# which would otherwise use root's home and a PATH without ~/.local/bin
+exec sudo "$(command -v dotdrop)" --cfg="$HOME/code/dots/config-root.yaml" "$@"
