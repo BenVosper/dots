@@ -48,7 +48,7 @@ enabled = true
 # ── Plugins ──
 
 [plugins]
-enabled = ["benv/clock"] # from ~/.local/share/noctalia/plugins
+enabled = ["benv/clock", "benv/media"] # from ~/.local/share/noctalia/plugins
 
 
 # ── Bar ──
@@ -72,13 +72,8 @@ end    = ["volume", "network", "cpu", "memory", "temperature", "disk", {%@@ if l
 hide_when_empty = true
 
 [widget.media]
-artist_first   = true
-hide_when_idle = true
-max_length     = 600
-font_family    = "Noto Sans Italic" # alias from config/fontconfig
-
-[widget.media.actions]
-left = "media toggle"
+type  = "benv/media:media"
+glyph = "music"
 
 [widget.volume.actions]
 left = "exec pavucontrol"

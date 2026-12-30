@@ -1,0 +1,21 @@
+id          = "benv/media"
+name        = "Now playing"
+version     = "1.0.0"
+plugin_api  = 51
+author      = "benv"
+icon        = "music"
+description = "Artist and italic title beside a fixed icon, hidden unless playing."
+
+[[widget]]
+id    = "media"
+entry = "media.luau"
+
+  [widget.actions]
+  left = "media toggle"
+  right = "panel-toggle control-center media"
+
+  [[widget.setting]]
+  key       = "glyph"
+  type      = "glyph"
+  label_key = "settings.glyph"
+  default   = "music"
