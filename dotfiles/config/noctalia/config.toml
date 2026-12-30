@@ -45,6 +45,16 @@ timeout = {{@@ 600 if laptop else 3600 @@}}
 enabled = true
 
 
+# ── Notifications ──
+
+# Wavebox shows its own in its tray menu
+[notification.filter.wavebox]
+match        = "wavebox"
+show_toast   = false
+save_history = false
+play_sound   = false
+
+
 # ── Plugins ──
 
 [plugins]
