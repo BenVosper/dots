@@ -1,0 +1,99 @@
+# Noctalia config, used by the Hyprland session
+# https://docs.noctalia.dev/noctalia/
+# Check with: noctalia config validate
+#
+# Changes made in the settings window are saved to
+# ~/.local/state/noctalia/settings.toml, which overrides this file.
+
+[wallpaper]
+directory = "~/images/wallpapers"
+
+[theme]
+mode   = "dark"
+source = "wallpaper"
+
+[theme.templates]
+builtin_ids = ["hyprland"] # border colours
+
+# New wallpaper and colours each login, like pywal in sway
+[hooks]
+started = "noctalia msg wallpaper-random"
+
+
+# ── Idle ──
+# Also locks before suspend by default
+
+[idle]
+behavior_order = ["lock", "screen-off"]
+
+[idle.behavior.lock]
+action  = "lock"
+timeout = {{@@ 300 if laptop else 3000 @@}}
+enabled = true
+
+[idle.behavior.screen-off]
+action  = "screen_off"
+timeout = {{@@ 600 if laptop else 3600 @@}}
+enabled = true
+
+
+# ── Bar ──
+
+[bar.main]
+position           = "bottom"
+thickness          = 30
+background_opacity = 0.65
+radius             = 0
+margin_ends        = 0
+margin_edge        = 0
+shadow             = false
+widget_spacing     = 18
+icon_color         = "primary"
+
+start  = ["workspaces"]
+center = ["media"]
+end    = ["volume", "network", "cpu", "memory", "temperature", "disk", {%@@ if laptop @@%}"brightness", "battery", {%@@ endif @@%}"date", "clock", "caffeine", "notifications", "tray"]
+
+[widget.workspaces]
+hide_when_empty = true
+
+[widget.media]
+artist_first   = true
+hide_when_idle = true
+max_length     = 600
+font_family    = "Noto Sans Italic" # alias from config/fontconfig
+
+[widget.media.actions]
+left = "media toggle"
+
+[widget.volume.actions]
+left = "exec pavucontrol"
+
+[widget.cpu]
+type          = "sysmon"
+stat          = "cpu_usage"
+visualization = "none"
+
+[widget.memory]
+type          = "sysmon"
+stat          = "ram_pct"
+visualization = "none"
+
+[widget.temperature]
+type          = "sysmon"
+stat          = "cpu_temp"
+visualization = "none"
+
+[widget.disk]
+type          = "sysmon"
+stat          = "disk_free"
+path          = "/home"
+visualization = "none"
+
+[widget.date]
+type           = "clock"
+format         = "{:%d-%m-%y}"
+tooltip_format = "{:%A %d %B %Y}"
+
+[widget.clock]
+format = "{:%H:%M}"

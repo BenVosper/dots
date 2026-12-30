@@ -51,6 +51,7 @@ grim
 gst-plugin-pipewire
 gtk4
 htop
+hyprland
 imv
 inkscape
 ipython
@@ -79,6 +80,7 @@ neofetch
 network-manager-applet
 networkmanager
 ngrok
+noctalia
 noto-fonts
 npm
 nss-mdns
@@ -145,6 +147,7 @@ wlprop
 wpa_supplicant
 wtype
 xarchiver
+xdg-desktop-portal-hyprland
 xdg-desktop-portal-wlr
 xdg-user-dirs
 xdg-utils

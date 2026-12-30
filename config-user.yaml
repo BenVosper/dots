@@ -53,6 +53,15 @@ dotfiles:
   f_config:
     src: config/sway/config
     dst: ~/.config/sway/config
+  f_hyprland.lua:
+    src: config/hypr/hyprland.lua
+    dst: ~/.config/hypr/hyprland.lua
+  f_italic.conf:
+    src: config/fontconfig/conf.d/60-noto-sans-italic.conf
+    dst: ~/.config/fontconfig/conf.d/60-noto-sans-italic.conf
+  f_noctalia.toml:
+    src: config/noctalia/config.toml
+    dst: ~/.config/noctalia/config.toml
   d_waybar:
     src: config/waybar
     dst: ~/.config/waybar
@@ -90,6 +99,9 @@ profiles:
       sway_outputs:
       - DP-2 mode 2560x1440@165Hz position 0 0
       - HDMI-A-3 mode 2560x1440@60Hz position 2560 0
+      hypr_monitors:
+      - output = "DP-2", mode = "2560x1440@165", position = "0x0", scale = 1
+      - output = "HDMI-A-3", mode = "2560x1440@60", position = "2560x0", scale = 1
   # Framework 13
   phi:
     include:
@@ -99,6 +111,8 @@ profiles:
       laptop: true
       sway_outputs:
       - eDP-1 mode 2256x1504@60Hz position 0 0 scale 1.5
+      hypr_monitors:
+      - output = "eDP-1", mode = "2256x1504@60", position = "0x0", scale = 1.566667  # 1.5 gives fractional pixels
   # XPS 13
   mu:
     include:
@@ -111,3 +125,7 @@ profiles:
       - eDP-1 res 3840x2400 pos 0 0
       - DP-1 res 1920x1080 pos 1920 0
       - DP-3 disable
+      hypr_monitors:
+      - output = "eDP-1", mode = "3840x2400", position = "0x0", scale = 2
+      - output = "DP-1", mode = "1920x1080", position = "1920x0", scale = 1
+      - output = "DP-3", disabled = true
