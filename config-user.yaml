@@ -70,6 +70,6 @@ dotfiles:
     src: local/share/applications/vim.desktop
     dst: ~/.local/share/applications/vim.desktop
 profiles:
-  sigma:
+  phi:
     dotfiles:
     - ALL

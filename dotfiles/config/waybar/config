@@ -1,9 +1,9 @@
 {
      "position": "bottom", // Waybar position (top|bottom|left|right)
     "spacing": 4, // Gaps between modules (4px)
-    "modules-left": ["sway/workspaces", "sway/scratchpad", "custom/voxtype"],
+    "modules-left": ["sway/workspaces", "sway/scratchpad"],
     "modules-center": ["custom/media"],
-    "modules-right": ["pulseaudio", "network", "cpu", "memory", "temperature", "custom/disk", "clock#date", "clock", "idle_inhibitor", "tray"],
+    "modules-right": ["pulseaudio", "network", "cpu", "memory", "temperature", "custom/disk", "backlight", "battery", "clock#date", "clock", "idle_inhibitor", "tray"],
     "fixed-center": false,
     "sway/scratchpad": {
         "format": "{icon} <span fgcolor=\"#DDDDDD\">{count}</span>",
