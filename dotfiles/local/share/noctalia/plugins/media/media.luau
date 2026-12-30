@@ -23,7 +23,7 @@ function update()
     table.insert(children, ui.label({ text = artist .. " -", maxWidth = 250, maxLines = 1 }))
   end
   -- An alias from config/fontconfig, as labels have no italic option
-  table.insert(children, ui.label({ text = player.title, fontFamily = "Noto Sans Italic", maxWidth = 450, maxLines = 1 }))
+  table.insert(children, ui.label({ text = player.title, fontFamily = "Noto Sans Mono Italic", maxWidth = 450, maxLines = 1 }))
 
   barWidget.render(ui.row({ gap = 5, align = "center" }, children))
   barWidget.setTooltip(player.album)

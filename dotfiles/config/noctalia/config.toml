@@ -73,6 +73,7 @@ margin_edge        = 0
 shadow             = false
 widget_spacing     = 12
 icon_color         = "primary"
+font_family        = "Noto Sans Mono"
 
 start  = ["workspaces"]
 center = ["media"]
