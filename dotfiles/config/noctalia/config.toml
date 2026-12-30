@@ -54,6 +54,10 @@ show_toast   = false
 save_history = false
 play_sound   = false
 
+# No popup when the track changes, as the bar shows it
+[osd.kinds]
+media = false
+
 
 # ── Plugins ──
 
