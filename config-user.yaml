@@ -62,6 +62,9 @@ dotfiles:
   f_noctalia.toml:
     src: config/noctalia/config.toml
     dst: ~/.config/noctalia/config.toml
+  d_noctalia-plugins:
+    src: local/share/noctalia/plugins
+    dst: ~/.local/share/noctalia/plugins
   f_noctalia-sequences:
     src: config/noctalia/templates/sequences
     dst: ~/.config/noctalia/templates/sequences

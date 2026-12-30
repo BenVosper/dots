@@ -11,6 +11,8 @@ directory = "~/images/wallpapers"
 [theme]
 mode   = "dark"
 source = "wallpaper"
+# The default, m3-content, gives near-black backgrounds whatever the wallpaper
+wallpaper_scheme = "faithful"
 
 [theme.templates]
 builtin_ids = ["hyprland"] # border colours
@@ -43,6 +45,12 @@ timeout = {{@@ 600 if laptop else 3600 @@}}
 enabled = true
 
 
+# ── Plugins ──
+
+[plugins]
+enabled = ["benv/clock"] # from ~/.local/share/noctalia/plugins
+
+
 # ── Bar ──
 
 [bar.main]
@@ -53,12 +61,12 @@ radius             = 0
 margin_ends        = 0
 margin_edge        = 0
 shadow             = false
-widget_spacing     = 18
+widget_spacing     = 12
 icon_color         = "primary"
 
 start  = ["workspaces"]
 center = ["media"]
-end    = ["volume", "network", "cpu", "memory", "temperature", "disk", {%@@ if laptop @@%}"brightness", "battery", {%@@ endif @@%}"date", "clock", "caffeine", "notifications", "tray"]
+end    = ["volume", "network", "cpu", "memory", "temperature", "disk", {%@@ if laptop @@%}"brightness", "battery", {%@@ endif @@%}"date", "clock", "caffeine", "notifications", "tray", "control-center"]
 
 [widget.workspaces]
 hide_when_empty = true
@@ -97,9 +105,14 @@ path          = "/home"
 visualization = "none"
 
 [widget.date]
-type           = "clock"
-format         = "{:%d-%m-%y}"
-tooltip_format = "{:%A %d %B %Y}"
+type   = "benv/clock:clock"
+glyph  = "calendar"
+format = "{:%d/%m/%y}"
 
 [widget.clock]
+type   = "benv/clock:clock"
+glyph  = "clock"
 format = "{:%H:%M}"
+
+[widget.control-center]
+glyph = "home"

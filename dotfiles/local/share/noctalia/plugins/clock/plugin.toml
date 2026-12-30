@@ -1,0 +1,32 @@
+id          = "benv/clock"
+name        = "Clock with icon"
+version     = "1.0.0"
+plugin_api  = 14
+author      = "benv"
+icon        = "clock"
+description = "Date or time beside an icon, as a single widget."
+
+[[widget]]
+id    = "clock"
+entry = "clock.luau"
+
+  [widget.actions]
+  left = "panel-toggle control-center calendar"
+
+  [[widget.setting]]
+  key       = "glyph"
+  type      = "glyph"
+  label_key = "settings.glyph"
+  default   = "clock"
+
+  [[widget.setting]]
+  key       = "format"
+  type      = "string"
+  label_key = "settings.format"
+  default   = "{:%H:%M}"
+
+  [[widget.setting]]
+  key       = "tooltip_format"
+  type      = "string"
+  label_key = "settings.tooltip_format"
+  default   = "{:%A %d %B %Y}"
