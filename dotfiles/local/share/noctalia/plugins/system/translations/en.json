@@ -1,0 +1,7 @@
+{
+  "settings.stat": "Stat",
+  "settings.cpu": "CPU usage",
+  "settings.memory": "Memory usage",
+  "settings.temperature": "CPU temperature",
+  "settings.disk": "Free space on /home"
+}

@@ -58,7 +58,7 @@ play_sound   = false
 # ── Plugins ──
 
 [plugins]
-enabled = ["benv/clock", "benv/media"] # from ~/.local/share/noctalia/plugins
+enabled = ["benv/clock", "benv/media", "benv/system"] # from ~/.local/share/noctalia/plugins
 
 
 # ── Bar ──
@@ -89,25 +89,20 @@ glyph = "music"
 left = "exec pavucontrol"
 
 [widget.cpu]
-type          = "sysmon"
-stat          = "cpu_usage"
-visualization = "none"
+type = "benv/system:stat"
+stat = "cpu"
 
 [widget.memory]
-type          = "sysmon"
-stat          = "ram_pct"
-visualization = "none"
+type = "benv/system:stat"
+stat = "memory"
 
 [widget.temperature]
-type          = "sysmon"
-stat          = "cpu_temp"
-visualization = "none"
+type = "benv/system:stat"
+stat = "temperature"
 
 [widget.disk]
-type          = "sysmon"
-stat          = "disk_free"
-path          = "/home"
-visualization = "none"
+type = "benv/system:stat"
+stat = "disk"
 
 [widget.date]
 type   = "benv/clock:clock"

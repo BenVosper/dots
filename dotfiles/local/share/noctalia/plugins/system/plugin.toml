@@ -1,0 +1,26 @@
+id          = "benv/system"
+name        = "System stat"
+version     = "1.0.0"
+plugin_api  = 46
+author      = "benv"
+icon        = "cpu"
+description = "One system stat, with only related details in its tooltip."
+
+[[widget]]
+id    = "stat"
+entry = "stat.luau"
+
+  [widget.actions]
+  left = "panel-toggle control-center system"
+
+  [[widget.setting]]
+  key       = "stat"
+  type      = "select"
+  label_key = "settings.stat"
+  default   = "cpu"
+  options   = [
+    { value = "cpu", label_key = "settings.cpu" },
+    { value = "memory", label_key = "settings.memory" },
+    { value = "temperature", label_key = "settings.temperature" },
+    { value = "disk", label_key = "settings.disk" },
+  ]
